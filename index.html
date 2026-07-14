@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Pradet | Restaurant Gastronomique à Saint-Hippolyte-du-Fort</title>
+    
+    <meta name="description" content="Découvrez Le Pradet à Saint-Hippolyte-du-Fort. Une cuisine maison raffinée, des produits frais de saison et une terrasse ombragée pour un moment de partage inoubliable.">
+    <meta name="keywords" content="Le Pradet, Restaurant Saint-Hippolyte-du-Fort, cuisine maison, produits frais, terrasse, restaurant Gard">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lepradet-restaurant.fr/">
+    <meta property="og:title" content="Le Pradet | Restaurant Gastronomique & Cuisine Maison">
+    <meta property="og:description" content="Cuisine maison, produits frais et terrasse verdoyante au cœur du Gard. Réservez votre table au Pradet.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&h=630&q=80">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥗</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS VARIABLES & RESET */
+        :root {
+            --primary: #556B2F;       /* Vert olive */
+            --primary-light: #6b843d;
+            --primary-dark: #3d4f22;
+            --bg-beige: #F7F3EC;      /* Beige clair */
+            --white: #FFFFFF;
+            --dark: #1C1C1C;          /* Noir élégant */
+            --text-muted: #555555;
+            --wood-accent: #C2A378;   /* Touche bois clair */
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+            --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            --shadow-premium: 0 20px 40px rgba(0, 0, 0, 0.04);
+            --shadow-hover: 0 30px 60px rgba(85, 107, 47, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-beige);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* TYPOGRAPHY */
+        h1, h2, h3, h4 {
+            font-family: var(--font-title);
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: transparent;
+            transition: var(--transition-smooth);
+            padding: 20px 0;
+        }
+
+        header.scrolled {
+            background-color: rgba(247, 243, 236, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+            border-bottom: 1px solid rgba(85, 107, 47, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--white);
+        }
+
+        header.scrolled .logo {
+            color: var(--primary);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--white);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        header.scrolled .nav-link {
+            color: var(--dark);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        header.scrolled .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .btn-nav {
+            background-color: var(--primary);
+            color: var(--white) !important;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(85, 107, 47, 0.2);
+        }
+
+        .btn-nav:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Hamburger menu */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 1010;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 2px;
+            margin: 6px auto;
+            transition: var(--transition-smooth);
+            background-color: var(--white);
+        }
+
+        header.scrolled .hamburger span {
+            background-color: var(--dark);
+        }
+
+        /* REVEAL ON SCROLL ANIMATIONS */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.55)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            animation: fadeInDown 1.2s ease forwards;
+            letter-spacing: 2px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            color: var(--bg-beige);
+            animation: fadeInUp 1.2s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            animation: fadeInUp 1.2s ease 0.6s forwards;
+            opacity: 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            border-color: var(--white);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        /* SECTION CONTAINER STRUCTURE */
+        section {
+            padding: 100px 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--wood-accent);
+        }
+
+        /* ABOUT SECTION */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .about-text p {
+            margin-bottom: 25px;
+        }
+
+        .about-highlight {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-style: italic;
+            border-left: 3px solid var(--wood-accent);
+            padding-left: 20px;
+            margin-bottom: 25px;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-premium);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* HIGHLIGHTS SECTION (POINTS FORTS) */
+        .bg-wood-section {
+            background-color: var(--white);
+            max-width: 100%;
+            width: 100%;
+            border-top: 1px solid rgba(85, 107, 47, 0.05);
+            border-bottom: 1px solid rgba(85, 107, 47, 0.05);
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .highlight-card {
+            background-color: var(--bg-beige);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-premium);
+            border: 1px solid rgba(85, 107, 47, 0.05);
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            background-color: var(--white);
+            border-color: var(--primary-light);
+        }
+
+        .highlight-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .highlight-card h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .highlight-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* DISHES GALLERY SECTION */
+        .dishes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .dish-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-premium);
+            aspect-ratio: 4/3;
+            cursor: pointer;
+        }
+
+        .dish-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .dish-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.1) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            opacity: 0.9;
+            transition: var(--transition-smooth);
+        }
+
+        .dish-card:hover img {
+            transform: scale(1.1) rotate(1deg);
+        }
+
+        .dish-card:hover .dish-overlay {
+            background: linear-gradient(to top, rgba(85, 107, 47, 0.9) 0%, rgba(0,0,0,0.3) 100%);
+        }
+
+        .dish-title {
+            color: var(--white);
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .dish-tag {
+            color: var(--wood-accent);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        /* REVIEWS SLIDER SECTION */
+        .bg-dark-accent {
+            background-color: var(--primary);
+            max-width: 100%;
+            width: 100%;
+            color: var(--white);
+        }
+
+        .bg-dark-accent .section-title h2 {
+            color: var(--white);
+        }
+
+        .slider-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            min-height: 250px;
+        }
+
+        .slide {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .review-text {
+            font-family: var(--font-title);
+            font-size: 1.6rem;
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .review-author {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--bg-beige);
+        }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: rgba(247, 243, 236, 0.4);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .dot.active {
+            background-color: var(--white);
+            transform: scale(1.2);
+        }
+
+        /* INFORMATIONS & CARTE SECTION */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+            align-items: stretch;
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .info-card {
+            background-color: var(--white);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-premium);
+            border-bottom: 3px solid transparent;
+            transition: var(--transition-smooth);
+        }
+
+        .info-card:hover {
+            border-bottom-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .info-title {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+        }
+
+        .info-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Google Maps Styling */
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-premium);
+            height: 100%;
+            min-height: 350px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* HORAIRES SECTION */
+        .hours-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-premium);
+            border-top: 4px solid var(--primary);
+        }
+
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(85, 107, 47, 0.1);
+        }
+
+        .hours-row:last-child {
+            border-bottom: none;
+        }
+
+        .hours-day {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .hours-time {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .hours-row.closed .hours-time {
+            color: #C0392B;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* CALL TO ACTION */
+        .cta-section {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+            color: var(--white);
+            text-align: center;
+            padding: 120px 30px;
+            max-width: 100%;
+            width: 100%;
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-text {
+            font-family: var(--font-title);
+            font-size: 2.3rem;
+            margin-bottom: 35px;
+            line-height: 1.4;
+        }
+
+        .btn-reservation {
+            background-color: var(--white);
+            color: var(--primary) !important;
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-reservation:hover {
+            transform: scale(1.05);
+            background-color: var(--primary);
+            color: var(--white) !important;
+        }
+
+        /* BACK TO TOP BUTTON */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--primary);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            border: none;
+            cursor: pointer;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 60px 30px;
+            text-align: center;
+            border-top: 5px solid var(--primary);
+        }
+
+        .footer-logo {
+            font-family: var(--font-title);
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: var(--white);
+            letter-spacing: 1px;
+        }
+
+        .footer-info {
+            font-size: 0.95rem;
+            color: #CCCCCC;
+            margin-bottom: 35px;
+            line-height: 1.8;
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.08);
+            color: var(--white);
+            font-size: 1.2rem;
+            transition: var(--transition-smooth);
+        }
+
+        .social-icon:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-copy {
+            font-size: 0.8rem;
+            color: #777777;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 25px;
+        }
+
+        /* ANIMATION KEYFRAMES */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* RESPONSIVE MEDIA QUERIES */
+        @media (max-width: 1024px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .about-image img {
+                height: 380px;
+            }
+            .highlights-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .dishes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-title {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                height: 100vh;
+                background-color: var(--bg-beige);
+                flex-direction: column;
+                justify-content: center;
+                gap: 30px;
+                transition: 0.5s ease-in-out;
+                box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+                padding: 50px;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-link {
+                color: var(--dark);
+                font-size: 1.2rem;
+            }
+
+            header.scrolled .nav-menu {
+                background-color: var(--bg-beige);
+            }
+
+            .highlights-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dishes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+                letter-spacing: 1px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 15px;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                text-align: center;
+            }
+
+            section {
+                padding: 70px 20px;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+
+            .review-text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo" aria-label="Accueil Le Pradet">Le Pradet</a>
+            <button class="hamburger" aria-label="Menu principal" aria-expanded="false" id="hamburger-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="nav-menu" id="nav-links">
+                <a href="#propos" class="nav-link">À propos</a>
+                <a href="#points-forts" class="nav-link">Points forts</a>
+                <a href="#plats" class="nav-link">Nos plats</a>
+                <a href="#horaires" class="nav-link">Horaires</a>
+                <a href="#informations" class="nav-link">Nous trouver</a>
+                <a href="tel:0449054914" class="btn-nav">Réserver</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">Le Pradet</h1>
+            <p class="hero-subtitle">Cuisine maison • Produits frais • Terrasse ombragée</p>
+            <div class="hero-buttons">
+                <a href="#plats" class="btn btn-primary">Voir le menu</a>
+                <a href="#informations" class="btn btn-outline">Nous trouver</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="propos" class="reveal">
+        <div class="about-grid">
+            <div class="about-info">
+                <div class="section-title" style="text-align: left; margin-bottom: 30px;">
+                    <h2 style="font-size: 2.5rem;">Notre Histoire</h2>
+                </div>
+                <div class="about-text">
+                    <div class="about-highlight">
+                        "Un cadre chaleureux, une cuisine généreuse faite de passion et d'authenticité."
+                    </div>
+                    <p>Situé au cœur de Saint-Hippolyte-du-Fort, <strong>Le Pradet</strong> vous accueille dans un cadre verdoyant et convivial où chaque plat est préparé avec soin à partir de produits frais.</p>
+                    <p>La cuisine maison, généreuse et raffinée, fait la réputation de l'établissement auprès des habitants comme des visiteurs de passage. Notre équipe met un point d'honneur à allier tradition culinaire locale et convivialité.</p>
+                </div>
+            </div>
+            <div class="about-image">
+                <img data-src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80" alt="Chef préparant un plat frais au Pradet" class="lazy-image" src="data:image/svg+xml,%23F7F3EC">
+            </div>
+        </div>
+    </section>
+
+    <div class="bg-wood-section">
+        <section id="points-forts" class="reveal">
+            <div class="section-title">
+                <h2>Pourquoi nous choisir ?</h2>
+            </div>
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <span class="highlight-icon" aria-hidden="true">🥗</span>
+                    <h3>Cuisine maison</h3>
+                    <p>Toutes nos recettes sont pensées, créées et préparées sur place par notre équipe.</p>
+                </div>
+                <div class="highlight-card">
+                    <span class="highlight-icon" aria-hidden="true">🌿</span>
+                    <h3>Terrasse ombragée</h3>
+                    <p>Profitez de notre écrin de fraîcheur et de verdure pour vos déjeuners et dîners.</p>
+                </div>
+                <div class="highlight-card">
+                    <span class="highlight-icon" aria-hidden="true">🍰</span>
+                    <h3>Desserts maison</h3>
+                    <p>Une note finale sucrée incontournable conçue entièrement par notre pâtissier.</p>
+                </div>
+                <div class="highlight-card">
+                    <span class="highlight-icon" aria-hidden="true">🥘</span>
+                    <h3>Produits frais</h3>
+                    <p>Nous travaillons main dans la main avec les producteurs locaux au fil des saisons.</p>
+                </div>
+                <div class="highlight-card">
+                    <span class="highlight-icon" aria-hidden="true">😊</span>
+                    <h3>Service chaleureux</h3>
+                    <p>Un accueil souriant et une attention de chaque instant pour vous sentir comme chez vous.</p>
+                </div>
+                <div class="highlight-card">
+                    <span class="highlight-icon" aria-hidden="true">⭐</span>
+                    <h3>Note de 4,6 / 5</h3>
+                    <p>Plus de 100 avis positifs récompensant notre passion au quotidien.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="plats" class="reveal">
+        <div class="section-title">
+            <h2>Côté Cuisine</h2>
+        </div>
+        <div class="dishes-grid">
+            <div class="dish-card">
+                <img data-src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Le plat du jour" class="lazy-image" src="data:image/svg+xml,%23F7F3EC">
+                <div class="dish-overlay">
+                    <span class="dish-tag">Chef</span>
+                    <h3 class="dish-title">Plat du jour</h3>
+                </div>
+            </div>
+            <div class="dish-card">
+                <img data-src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80" alt="Salade Gourmande fraîche" class="lazy-image" src="data:image/svg+xml,%23F7F3EC">
+                <div class="dish-overlay">
+                    <span class="dish-tag">Fraîcheur</span>
+                    <h3 class="dish-title">Salade gourmande</h3>
+                </div>
+            </div>
+            <div class="dish-card">
+                <img data-src="https://images.unsplash.com/photo-1546964124-0cce460f38ef?auto=format&fit=crop&w=600&q=80" alt="Viande grillée d'exception" class="lazy-image" src="data:image/svg+xml,%23F7F3EC">
+                <div class="dish-overlay">
+                    <span class="dish-tag">Signature</span>
+                    <h3 class="dish-title">Viande grillée</h3>
+                </div>
+            </div>
+            <div class="dish-card">
+                <img data-src="https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=600&q=80" alt="Dessert fait maison du jour" class="lazy-image" src="data:image/svg+xml,%23F7F3EC">
+                <div class="dish-overlay">
+                    <span class="dish-tag">Douceur</span>
+                    <h3 class="dish-title">Dessert maison</h3>
+                </div>
+            </div>
+            <div class="dish-card">
+                <img data-src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="Café gourmand" class="lazy-image" src="data:image/svg+xml,%23F7F3EC">
+                <div class="dish-overlay">
+                    <span class="dish-tag">Classique</span>
+                    <h3 class="dish-title">Café gourmand</h3>
+                </div>
+            </div>
+            <div class="dish-card">
+                <img data-src="https://images.unsplash.com/photo-1598515214211-89d3e73ae83b?auto=format&fit=crop&w=600&q=80" alt="Plat traditionnel français" class="lazy-image" src="data:image/svg+xml,%23F7F3EC">
+                <div class="dish-overlay">
+                    <span class="dish-tag">Terroir</span>
+                    <h3 class="dish-title">Cuisine traditionnelle</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="bg-dark-accent">
+        <section id="avis" class="reveal">
+            <div class="section-title">
+                <h2>Ce que nos clients disent</h2>
+            </div>
+            <div class="slider-container" role="region" aria-live="polite">
+                <div class="slide active">
+                    <div class="stars">★★★★★</div>
+                    <blockquote class="review-text">"Cuisine faite maison absolument délicieuse. Les desserts sont incroyables. Une superbe découverte."</blockquote>
+                    <p class="review-author">— Sophie L.</p>
+                </div>
+                <div class="slide">
+                    <div class="stars">★★★★★</div>
+                    <blockquote class="review-text">"Personnel très accueillant, plats généreux et terrasse magnifique."</blockquote>
+                    <p class="review-author">— Jean-Marc P.</p>
+                </div>
+                <div class="slide">
+                    <div class="stars">★★★★★</div>
+                    <blockquote class="review-text">"Une adresse incontournable à Saint-Hippolyte-du-Fort. J'y reviendrai avec plaisir !"</blockquote>
+                    <p class="review-author">— Amandine B.</p>
+                </div>
+            </div>
+            <div class="slider-dots">
+                <span class="dot active" data-index="0" aria-label="Avis 1"></span>
+                <span class="dot" data-index="1" aria-label="Avis 2"></span>
+                <span class="dot" data-index="2" aria-label="Avis 3"></span>
+            </div>
+        </section>
+    </div>
+
+    <section id="horaires" class="reveal">
+        <div class="section-title">
+            <h2>Les Horaires</h2>
+        </div>
+        <div class="hours-container">
+            <div class="hours-table">
+                <div class="hours-row closed">
+                    <span class="hours-day">Lundi</span>
+                    <span class="hours-time">Fermé</span>
+                </div>
+                <div class="hours-row closed">
+                    <span class="hours-day">Mardi</span>
+                    <span class="hours-time">Fermé</span>
+                </div>
+                <div class="hours-row">
+                    <span class="hours-day">Mercredi</span>
+                    <span class="hours-time">08h00 - 15h00 • 19h00 - 22h00</span>
+                </div>
+                <div class="hours-row">
+                    <span class="hours-day">Jeudi</span>
+                    <span class="hours-time">08h00 - 15h00 • 19h00 - 22h00</span>
+                </div>
+                <div class="hours-row">
+                    <span class="hours-day">Vendredi</span>
+                    <span class="hours-time">08h00 - 15h00 • 19h00 - 22h30</span>
+                </div>
+                <div class="hours-row">
+                    <span class="hours-day">Samedi</span>
+                    <span class="hours-time">08h00 - 15h00 • 19h00 - 22h30</span>
+                </div>
+                <div class="hours-row">
+                    <span class="hours-day">Dimanche</span>
+                    <span class="hours-time">08h00 - 16h00</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="informations" class="reveal">
+        <div class="section-title">
+            <h2>Nous Trouver</h2>
+        </div>
+        <div class="info-grid">
+            <div class="info-cards">
+                <div class="info-card">
+                    <div class="info-title"><span>📍</span> Adresse</div>
+                    <div class="info-desc">17 Boulevard du Temple<br>30170 Saint-Hippolyte-du-Fort</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-title"><span>📞</span> Téléphone</div>
+                    <div class="info-desc"><a href="tel:0449054914" style="text-decoration: underline;">04 49 05 49 14</a></div>
+                </div>
+                <div class="info-card">
+                    <div class="info-title"><span>🍽️</span> Services</div>
+                    <div class="info-desc">Sur place • À emporter<br>Pas de livraison</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-title"><span>💶</span> Prix Moyen</div>
+                    <div class="info-desc">20 € à 30 € par personne</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-title"><span>⭐</span> Évaluations</div>
+                    <div class="info-desc">Note de 4,6 / 5<br>(105 avis certifiés)</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-title"><span>🏳️‍🌈</span> LGBTQ+ Friendly</div>
+                    <div class="info-desc">Espace inclusif pour tous</div>
+                </div>
+            </div>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2870.0719877477543!2d3.85601557672528!3d43.957688032644265!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12b406e221808051%3A0xe5a36371fbf94991!2s17%20Bd%20du%20Temple%2C%2030170%20Saint-Hippolyte-du-Fort!5e0!3m2!1sfr!2sfr!4v1710000000000!5m2!1sfr!2sfr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Carte Google Maps Le Pradet"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <div class="cta-section">
+        <div class="cta-content">
+            <h2 class="cta-text">Venez découvrir une cuisine maison généreuse dans un cadre unique.</h2>
+            <a href="tel:0449054914" class="btn btn-reservation" aria-label="Appeler pour réserver">
+                <span>📞</span> Réserver ma table
+            </a>
+        </div>
+    </div>
+
+    <button class="back-to-top" id="backToTopBtn" aria-label="Retourner en haut de page">▲</button>
+
+    <footer>
+        <h2 class="footer-logo">Le Pradet</h2>
+        <div class="footer-info">
+            <p>17 Boulevard du Temple, 30170 Saint-Hippolyte-du-Fort, France</p>
+            <p>Téléphone : <a href="tel:0449054914" style="color: var(--wood-accent);">04 49 05 49 14</a></p>
+        </div>
+        <div class="footer-socials">
+            <a href="#" class="social-icon" aria-label="Nous suivre sur Facebook">FB</a>
+            <a href="tel:0449054914" class="social-icon" aria-label="Nous appeler par téléphone">📞</a>
+            <a href="https://maps.google.com/?q=17+Boulevard+du+Temple,+30170+Saint-Hippolyte-du-Fort" target="_blank" class="social-icon" aria-label="Nous situer sur Google Maps">📍</a>
+        </div>
+        <p class="footer-copy">&copy; 2026 Le Pradet. Tous droits réservés. Cuisine maison & gourmande.</p>
+    </footer>
+
+    <script>
+        // 1. Navigation collante & Changement d'état au défilement
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // 2. Menu Hamburger Mobile
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const navLinks = document.getElementById('nav-links');
+        const navMenuLinks = document.querySelectorAll('.nav-link');
+
+        hamburgerBtn.addEventListener('click', () => {
+            const isOpened = hamburgerBtn.classList.toggle('active');
+            hamburgerBtn.setAttribute('aria-expanded', isOpened);
+            navLinks.classList.toggle('active');
+        });
+
+        navMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburgerBtn.classList.remove('active');
+                hamburgerBtn.setAttribute('aria-expanded', 'false');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // 3. Animations au Scroll (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Lance l'animation une seule fois
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 4. Lazy Loading des Images (Lighthouse-friendly)
+        const lazyImages = document.querySelectorAll('.lazy-image');
+        const imgObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.src = img.getAttribute('data-src');
+                    img.removeAttribute('data-src');
+                    observer.unobserve(img);
+                }
+            });
+        });
+
+        lazyImages.forEach(image => imgObserver.observe(image));
+
+        // 5. Review Slider Automatique & Interactif
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+        let slideInterval;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            let next = (currentSlide + 1) % slides.length;
+            showSlide(next);
+        }
+
+        function startSlideShow() {
+            slideInterval = setInterval(nextSlide, 5000); // Défilement toutes les 5s
+        }
+
+        function resetSlideShow() {
+            clearInterval(slideInterval);
+            startSlideShow();
+        }
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', (e) => {
+                const index = parseInt(e.target.getAttribute('data-index'));
+                showSlide(index);
+                resetSlideShow();
+            });
+        });
+
+        startSlideShow();
+
+        // 6. Bouton Retour en Haut
+        const backToTopBtn = document.getElementById('backToTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
